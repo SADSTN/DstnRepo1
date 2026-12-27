@@ -1,0 +1,13 @@
+/workspaces/DstnRepo1/MyAspireApp.ServiceDefaults/bin/Debug/net10.0/MyAspireApp.ServiceDefaults.deps.json
+/workspaces/DstnRepo1/MyAspireApp.ServiceDefaults/bin/Debug/net10.0/MyAspireApp.ServiceDefaults.dll
+/workspaces/DstnRepo1/MyAspireApp.ServiceDefaults/bin/Debug/net10.0/MyAspireApp.ServiceDefaults.pdb
+/workspaces/DstnRepo1/MyAspireApp.ServiceDefaults/obj/Debug/net10.0/MyAspireApp.ServiceDefaults.csproj.AssemblyReference.cache
+/workspaces/DstnRepo1/MyAspireApp.ServiceDefaults/obj/Debug/net10.0/MyAspireApp.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/DstnRepo1/MyAspireApp.ServiceDefaults/obj/Debug/net10.0/MyAspireApp.ServiceDefaults.AssemblyInfoInputs.cache
+/workspaces/DstnRepo1/MyAspireApp.ServiceDefaults/obj/Debug/net10.0/MyAspireApp.ServiceDefaults.AssemblyInfo.cs
+/workspaces/DstnRepo1/MyAspireApp.ServiceDefaults/obj/Debug/net10.0/MyAspireApp.ServiceDefaults.csproj.CoreCompileInputs.cache
+/workspaces/DstnRepo1/MyAspireApp.ServiceDefaults/obj/Debug/net10.0/MyAspireApp.ServiceDefaults.sourcelink.json
+/workspaces/DstnRepo1/MyAspireApp.ServiceDefaults/obj/Debug/net10.0/MyAspireApp.ServiceDefaults.dll
+/workspaces/DstnRepo1/MyAspireApp.ServiceDefaults/obj/Debug/net10.0/refint/MyAspireApp.ServiceDefaults.dll
+/workspaces/DstnRepo1/MyAspireApp.ServiceDefaults/obj/Debug/net10.0/MyAspireApp.ServiceDefaults.pdb
+/workspaces/DstnRepo1/MyAspireApp.ServiceDefaults/obj/Debug/net10.0/ref/MyAspireApp.ServiceDefaults.dll
