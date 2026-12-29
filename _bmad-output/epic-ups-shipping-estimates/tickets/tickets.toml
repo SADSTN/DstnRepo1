@@ -1,0 +1,41 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Scheduled SharePoint ingestion and validation"
+description = "Admit and claim the oldest eligible SharePoint CSV on schedule and hand off ordered, validated rows. Send confirmed file failures to the result story's routing seam."
+verify = "Run the hosted poller against paged Graph fixtures with a restart, duplicate rows, and malformed or oversized files."
+covers = ["REQ-01", "REQ-02", "REQ-03", "REQ-04", "REQ-05", "REQ-09", "REQ-13", "REQ-15", "REQ-16", "REQ-17", "REQ-22", "REQ-23", "REQ-25", "REQ-26", "REQ-27", "REQ-28", "REQ-31", "REQ-33"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["_bmad-output/epic-ups-shipping-estimates/arch-epic-ups-shipping-estimates/arch-epic-ups-shipping-estimates.md"]
+after = []
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "UPS estimates, retries, and daily cache"
+description = "Consume the ingestion story's validated rows and return either a matching UPS cost and delivery date or a safe row issue for the result story. Reuse only complete, still-valid estimates."
+verify = "Run sanitized UPS fixtures with a fake clock and capture service mapping, wire attempts, and cache behavior."
+covers = ["REQ-06", "REQ-07", "REQ-09", "REQ-18", "REQ-19", "REQ-21"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["_bmad-output/epic-ups-shipping-estimates/arch-epic-ups-shipping-estimates/arch-epic-ups-shipping-estimates.md"]
+after = [1]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Timestamped results and SharePoint routing"
+description = "Consume ingestion's run state and the UPS story's row outcomes to publish one verified result per run. Route the source according to the verified outcome, recovering publication and routing independently."
+verify = "Run a seeded batch and inject lost upload and move responses, restart, and terminal write failure against the Graph seam."
+covers = ["REQ-08", "REQ-10", "REQ-11", "REQ-12", "REQ-14", "REQ-20", "REQ-24", "REQ-29", "REQ-30", "REQ-32"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["_bmad-output/epic-ups-shipping-estimates/arch-epic-ups-shipping-estimates/arch-epic-ups-shipping-estimates.md"]
+after = [1, 2]
+hitl = false
+risk = "high"
+refine = true
