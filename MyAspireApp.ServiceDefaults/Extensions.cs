@@ -44,6 +44,21 @@ public static class Extensions
         return builder;
     }
 
+    public static IServiceCollection AddShippingHttpClient<TClient, TImplementation>(this IServiceCollection services, string name)
+        where TClient : class
+        where TImplementation : class, TClient
+    {
+        var httpClientBuilder = services.AddHttpClient<TClient, TImplementation>(name);
+        httpClientBuilder.AddServiceDiscovery();
+        httpClientBuilder.AddStandardResilienceHandler(options =>
+        {
+            options.AttemptTimeout.Timeout = TimeSpan.FromSeconds(30);
+            options.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(30);
+        });
+
+        return services;
+    }
+
     public static TBuilder ConfigureOpenTelemetry<TBuilder>(this TBuilder builder) where TBuilder : IHostApplicationBuilder
     {
         builder.Logging.AddOpenTelemetry(logging =>

@@ -1,4 +1,25 @@
+using Azure.Identity;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Configuration.AzureAppConfiguration;
+using MyAspireApp.ApiService.Shipping.Configuration;
+using MyAspireApp.ApiService.Shipping.Contracts;
+using MyAspireApp.ApiService.Shipping.Control;
+using MyAspireApp.ApiService.Shipping.Csv;
+using MyAspireApp.ApiService.Shipping.Graph;
+using MyAspireApp.ApiService.Shipping.Hosting;
+using MyAspireApp.ApiService.Shipping.Ingestion;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Configuration.AddAzureAppConfiguration(options =>
+{
+    var endpoint = builder.Configuration["ConnectionStrings:appconfig"];
+    if (!string.IsNullOrWhiteSpace(endpoint))
+    {
+        options.Connect(new Uri(endpoint), new DefaultAzureCredential())
+            .ConfigureRefresh(refresh => refresh.Register("Shipping:Config:Sentinel", refreshAll: true));
+    }
+});
 
 // Add service defaults & Aspire client integrations.
 builder.AddServiceDefaults();
@@ -8,12 +29,30 @@ builder.Services.AddProblemDetails();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddAzureAppConfiguration();
+
+builder.Services.AddOptions<ShippingOptions>()
+    .Bind(builder.Configuration.GetSection(ShippingOptions.SectionName))
+    .ValidateOnStart();
+
+builder.Services.AddSingleton<ISystemClock, SystemClock>();
+builder.Services.AddSingleton<IRunControlStore, SharePointRunControlStore>();
+builder.Services.AddSingleton<AddressNormalizer>();
+builder.Services.AddSingleton<IPreauthenticatedContentClient, PreauthenticatedContentClient>();
+builder.Services.AddSingleton<IValidatedRowSink, NoOpValidatedRowSink>();
+builder.Services.AddSingleton<IFileFailureSink, NoOpFileFailureSink>();
+builder.Services.AddSingleton<IUpsRequestGate, NoOpUpsRequestGate>();
+builder.Services.AddSingleton<IIncomingFileSelector, IncomingFileSelector>();
+builder.Services.AddSingleton<IOutstandingRunReconciler, OutstandingRunReconciler>();
+builder.Services.AddSingleton<ClaimCoordinator>();
+builder.Services.AddSingleton<ICsvOrderParser, CsvOrderParser>();
+builder.Services.AddShippingHttpClient<ISharePointGraphClient, SharePointGraphClient>("sharepoint-graph");
+builder.Services.AddHostedService<ShippingBatchWorker>();
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 app.UseExceptionHandler();
-
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

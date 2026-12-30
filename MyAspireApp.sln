@@ -9,6 +9,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MyAspireApp.ServiceDefaults
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MyAspireApp.ApiService", "MyAspireApp.ApiService\MyAspireApp.ApiService.csproj", "{6F997ED1-698E-45FA-B226-D1FD9AA92D7D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyAspireApp.ApiService.Tests", "MyAspireApp.ApiService.Tests\MyAspireApp.ApiService.Tests.csproj", "{A6E84860-AE95-4EC2-9191-B4E8AC0E0A22}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{6F997ED1-698E-45FA-B226-D1FD9AA92D7D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6F997ED1-698E-45FA-B226-D1FD9AA92D7D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6F997ED1-698E-45FA-B226-D1FD9AA92D7D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A6E84860-AE95-4EC2-9191-B4E8AC0E0A22}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6E84860-AE95-4EC2-9191-B4E8AC0E0A22}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6E84860-AE95-4EC2-9191-B4E8AC0E0A22}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6E84860-AE95-4EC2-9191-B4E8AC0E0A22}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
