@@ -8,4 +8,7 @@ public sealed class ShippingOptions
     public ShippingBatchOptions Batch { get; set; } = new();
     public ShippingGraphOptions Graph { get; set; } = new();
     public ShippingConfigOptions Config { get; set; } = new();
+    public ShippingUpsOptions UPS { get; set; } = new();
+    public ShippingRetryOptions Retry { get; set; } = new();
+    public ShippingCacheOptions Cache { get; set; } = new();
 }

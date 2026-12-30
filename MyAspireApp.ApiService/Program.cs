@@ -8,6 +8,8 @@ using MyAspireApp.ApiService.Shipping.Csv;
 using MyAspireApp.ApiService.Shipping.Graph;
 using MyAspireApp.ApiService.Shipping.Hosting;
 using MyAspireApp.ApiService.Shipping.Ingestion;
+using MyAspireApp.ApiService.Shipping.Ups;
+using MyAspireApp.ApiService.Shipping.Ups.Http;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -41,12 +43,43 @@ builder.Services.AddSingleton<AddressNormalizer>();
 builder.Services.AddSingleton<IPreauthenticatedContentClient, PreauthenticatedContentClient>();
 builder.Services.AddSingleton<IValidatedRowSink, NoOpValidatedRowSink>();
 builder.Services.AddSingleton<IFileFailureSink, NoOpFileFailureSink>();
+builder.Services.AddSingleton<IUpsEstimateResultSink, NoOpUpsEstimateResultSink>();
 builder.Services.AddSingleton<IUpsRequestGate, NoOpUpsRequestGate>();
 builder.Services.AddSingleton<IIncomingFileSelector, IncomingFileSelector>();
 builder.Services.AddSingleton<IOutstandingRunReconciler, OutstandingRunReconciler>();
 builder.Services.AddSingleton<ClaimCoordinator>();
 builder.Services.AddSingleton<ICsvOrderParser, CsvOrderParser>();
+builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<UpsEstimateCacheKeyFactory>();
+builder.Services.AddSingleton<IUpsEstimateCache, UpsEstimateCache>();
+builder.Services.AddSingleton<IUpsTokenProvider, UpsTokenProvider>();
+builder.Services.AddSingleton<IUpsQuoteService, UpsQuoteService>();
+builder.Services.AddSingleton<IUpsEstimateProcessor, UpsEstimateProcessor>();
 builder.Services.AddShippingHttpClient<ISharePointGraphClient, SharePointGraphClient>("sharepoint-graph");
+builder.Services.AddHttpClient<IUpsOAuthClient, UpsOAuthClient>("ups-oauth", client =>
+{
+    var upsOptions = builder.Configuration.GetSection(ShippingOptions.SectionName).Get<ShippingOptions>()?.UPS ?? new ShippingUpsOptions();
+    if (Uri.TryCreate(upsOptions.ResolveBaseUrl(), UriKind.Absolute, out var uri))
+    {
+        client.BaseAddress = uri;
+    }
+});
+builder.Services.AddHttpClient<IUpsRatingClient, UpsRatingClient>("ups-rating", client =>
+{
+    var upsOptions = builder.Configuration.GetSection(ShippingOptions.SectionName).Get<ShippingOptions>()?.UPS ?? new ShippingUpsOptions();
+    if (Uri.TryCreate(upsOptions.ResolveBaseUrl(), UriKind.Absolute, out var uri))
+    {
+        client.BaseAddress = uri;
+    }
+});
+builder.Services.AddHttpClient<IUpsTransitClient, UpsTransitClient>("ups-transit", client =>
+{
+    var upsOptions = builder.Configuration.GetSection(ShippingOptions.SectionName).Get<ShippingOptions>()?.UPS ?? new ShippingUpsOptions();
+    if (Uri.TryCreate(upsOptions.ResolveBaseUrl(), UriKind.Absolute, out var uri))
+    {
+        client.BaseAddress = uri;
+    }
+});
 builder.Services.AddHostedService<ShippingBatchWorker>();
 
 var app = builder.Build();
