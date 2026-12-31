@@ -15,5 +15,13 @@ public sealed class OutstandingRunReconciler(IRunControlStore runControlStore, I
         {
             _logger.LogInformation("Reconciling {RunCount} outstanding run(s) before new admission.", runs.Count);
         }
+
+        foreach (var run in runs)
+        {
+            if (run.State is RunState.Publishing or RunState.FailureRouting or RunState.ResultWritten)
+            {
+                _logger.LogInformation("Outstanding run {RunId} remains in state {RunState} and will block new admission until reconciled.", run.RunId, run.State);
+            }
+        }
     }
 }

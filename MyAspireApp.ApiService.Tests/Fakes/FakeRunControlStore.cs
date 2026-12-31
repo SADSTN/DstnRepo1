@@ -37,4 +37,6 @@ internal sealed class FakeRunControlStore : IRunControlStore
     }
 
     public void SeedAdmission(AdmissionRecord record) => _admissions[record.Key] = record;
+
+    public IReadOnlyList<RunManifest> RunManifests => _runs.Values.ToList();
 }

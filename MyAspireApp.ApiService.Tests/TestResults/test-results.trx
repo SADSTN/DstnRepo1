@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4e42a14b-d42a-42d1-9e40-9e2b23556e4e" name="sasha@LAPTOP-2OH6M9CK 2026-12-30 15:54:45" runUser="LAPTOP-2OH6M9CK\sasha" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-30T15:54:45.3901661-08:00" queuing="2026-12-30T15:54:45.3901665-08:00" start="2026-12-30T15:54:44.5409847-08:00" finish="2026-12-30T15:54:45.4973284-08:00" />
+  <TestSettings name="default" id="67e0a7a8-3da4-48ef-b278-92273eee35c4">
+    <Deployment runDeploymentRoot="sasha_LAPTOP-2OH6M9CK_2026-12-30_15_54_45" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="fc59289c-c353-4e58-8755-debb0004e65b" testId="4f2b94b6-809e-288d-e3a0-8f117bd21508" testName="MyAspireApp.ApiService.Tests.Hosting.ShippingBatchWorkerTests.EmitsFileFailureAndZeroUpsCallsForOversizedInput" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0019117" startTime="2026-12-30T15:54:45.3700802-08:00" endTime="2026-12-30T15:54:45.3700810-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fc59289c-c353-4e58-8755-debb0004e65b" />
+    <UnitTestResult executionId="5364499f-5401-45a2-9593-54bb81a5f418" testId="0ca6680b-7282-13b4-ab95-f7a580aabf2f" testName="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsQuoteServiceRetryTests.DoesNotRetryNonRetryable4xx" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0243905" startTime="2026-12-30T15:54:45.4303826-08:00" endTime="2026-12-30T15:54:45.4303830-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5364499f-5401-45a2-9593-54bb81a5f418" />
+    <UnitTestResult executionId="898b994b-cd91-4bd3-8599-17c3ce1e2068" testId="f991a28a-721a-b16f-aa66-e4b62eba7de3" testName="MyAspireApp.ApiService.Tests.Csv.CsvOrderParserTests.AssignsDistinctSourceRowOrdinalsToDuplicateRows" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0201679" startTime="2026-12-30T15:54:45.3701312-08:00" endTime="2026-12-30T15:54:45.3701313-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="898b994b-cd91-4bd3-8599-17c3ce1e2068" />
+    <UnitTestResult executionId="16ea8ddf-620c-419f-b30e-084ae3b3340e" testId="c1b052b7-2470-a8af-5cd9-a28ee6aa829e" testName="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateProcessorTests.MapsSuccessfulUpsEstimateAndPreservesRowIdentity" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0118759" startTime="2026-12-30T15:54:45.4065783-08:00" endTime="2026-12-30T15:54:45.4065786-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="16ea8ddf-620c-419f-b30e-084ae3b3340e" />
+    <UnitTestResult executionId="ba7c48f0-5d82-4029-ab39-584cd71c7669" testId="b82b0efe-4277-45b3-3373-5545a084c508" testName="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsQuoteServiceRetryTests.RetriesTransient429AndEventuallySucceeds" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.1177653" startTime="2026-12-30T15:54:45.4059132-08:00" endTime="2026-12-30T15:54:45.4059136-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba7c48f0-5d82-4029-ab39-584cd71c7669" />
+    <UnitTestResult executionId="19dadfe1-ee53-467b-9430-a61e94e85df1" testId="d6d87cf6-c0b1-6b06-e3b2-5645dd8d9129" testName="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateCacheTests.ReturnsMissForSameRequestOnNewUtcDay" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0004483" startTime="2026-12-30T15:54:45.3698377-08:00" endTime="2026-12-30T15:54:45.3698378-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="19dadfe1-ee53-467b-9430-a61e94e85df1" />
+    <UnitTestResult executionId="89bdddbc-9c67-45db-b514-eb33cac4a759" testId="5eeff3bc-5802-70b0-bc77-b0e6f1a49fc3" testName="MyAspireApp.ApiService.Tests.Hosting.ShippingBatchWorkerTests.EmitsFileFailureAndZeroUpsCallsForMalformedCsv" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0175567" startTime="2026-12-30T15:54:45.3699469-08:00" endTime="2026-12-30T15:54:45.3699469-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="89bdddbc-9c67-45db-b514-eb33cac4a759" />
+    <UnitTestResult executionId="3b3cacaa-a426-4fa0-8ff4-3a7b86b4288d" testId="050c39eb-d0f8-acd9-11b2-af4302fc6742" testName="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateProcessorTests.ReturnsFailureAndMakesZeroUpsCallsForMalformedRow" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.1062392" startTime="2026-12-30T15:54:45.3946355-08:00" endTime="2026-12-30T15:54:45.3946358-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b3cacaa-a426-4fa0-8ff4-3a7b86b4288d" />
+    <UnitTestResult executionId="37ab48c8-630e-43c4-aed4-d4dfe78e193f" testId="9eb62bca-11be-3bc9-2c1f-f630dfb2bd07" testName="MyAspireApp.ApiService.Tests.Selection.IncomingFileSelectorTests.BreaksTiesByItemId" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0018932" startTime="2026-12-30T15:54:45.3231074-08:00" endTime="2026-12-30T15:54:45.3231075-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="37ab48c8-630e-43c4-aed4-d4dfe78e193f" />
+    <UnitTestResult executionId="7fb0a8ba-337c-48fc-8cc2-ab58483be033" testId="a6f3321a-f657-6419-dfb9-a9759ef4fba6" testName="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateCacheTests.ReturnsMissForDifferentRequestAttributes" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0218545" startTime="2026-12-30T15:54:45.3212540-08:00" endTime="2026-12-30T15:54:45.3212541-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7fb0a8ba-337c-48fc-8cc2-ab58483be033" />
+    <UnitTestResult executionId="a71470c1-41cc-436a-89b4-aef51630ba15" testId="e1ec55b0-2063-d2e2-37c4-307730272938" testName="MyAspireApp.ApiService.Tests.Selection.IncomingFileSelectorTests.SelectsOldestCsvAcrossMultiplePages" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0236444" startTime="2026-12-30T15:54:45.3158966-08:00" endTime="2026-12-30T15:54:45.3159566-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a71470c1-41cc-436a-89b4-aef51630ba15" />
+    <UnitTestResult executionId="c2b40116-c061-4e83-b2c3-ea97fce5ffb8" testId="0904dcb7-d6fb-de64-2ba1-d749377c4ec2" testName="MyAspireApp.ApiService.Tests.Csv.CsvOrderParserTests.ReturnsFileFailureForMalformedHeaders" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0291997" startTime="2026-12-30T15:54:45.3231470-08:00" endTime="2026-12-30T15:54:45.3231470-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c2b40116-c061-4e83-b2c3-ea97fce5ffb8" />
+    <UnitTestResult executionId="8301e659-4c9d-4193-992f-daa96e157303" testId="408d4b5f-4fe8-49e2-3d9c-e480a9c216af" testName="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsQuoteServiceRetryTests.RefreshesTokenOnSingleUnauthorizedThenSucceeds" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0090777" startTime="2026-12-30T15:54:45.4395762-08:00" endTime="2026-12-30T15:54:45.4395766-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8301e659-4c9d-4193-992f-daa96e157303" />
+    <UnitTestResult executionId="ef9f2449-ea71-4f40-aca7-e5482806bbfd" testId="b6f3c4ef-bab6-d02b-5153-01846c224f20" testName="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateCacheTests.ReturnsHitForSameRequestOnSameUtcDay" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0029577" startTime="2026-12-30T15:54:45.3695642-08:00" endTime="2026-12-30T15:54:45.3695644-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef9f2449-ea71-4f40-aca7-e5482806bbfd" />
+    <UnitTestResult executionId="8b8a8f34-da0d-4ec8-9908-8bc6997551a5" testId="f5e70a7b-0114-0478-3e3f-ea7771015abc" testName="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsQuoteServiceRetryTests.ReturnsBoundedFailureAfterRetryBudgetExhausted" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0034185" startTime="2026-12-30T15:54:45.4430546-08:00" endTime="2026-12-30T15:54:45.4430549-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8b8a8f34-da0d-4ec8-9908-8bc6997551a5" />
+    <UnitTestResult executionId="1f2651e2-5893-47d9-bf94-de6b22496525" testId="9701699a-9882-417c-638a-1c7c5102087d" testName="MyAspireApp.ApiService.Tests.Hosting.ShippingBatchWorkerTests.DoesNotCreateSecondAdmissionOnRestartInSameUtcDay" computerName="LAPTOP-2OH6M9CK" duration="00:00:00.0220733" startTime="2026-12-30T15:54:45.3204359-08:00" endTime="2026-12-30T15:54:45.3204360-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1f2651e2-5893-47d9-bf94-de6b22496525" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateProcessorTests.MapsSuccessfulUpsEstimateAndPreservesRowIdentity" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="c1b052b7-2470-a8af-5cd9-a28ee6aa829e">
+      <Execution id="16ea8ddf-620c-419f-b30e-084ae3b3340e" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateProcessorTests" name="MapsSuccessfulUpsEstimateAndPreservesRowIdentity" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsQuoteServiceRetryTests.RetriesTransient429AndEventuallySucceeds" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="b82b0efe-4277-45b3-3373-5545a084c508">
+      <Execution id="ba7c48f0-5d82-4029-ab39-584cd71c7669" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsQuoteServiceRetryTests" name="RetriesTransient429AndEventuallySucceeds" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Hosting.ShippingBatchWorkerTests.EmitsFileFailureAndZeroUpsCallsForMalformedCsv" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="5eeff3bc-5802-70b0-bc77-b0e6f1a49fc3">
+      <Execution id="89bdddbc-9c67-45db-b514-eb33cac4a759" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Hosting.ShippingBatchWorkerTests" name="EmitsFileFailureAndZeroUpsCallsForMalformedCsv" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsQuoteServiceRetryTests.RefreshesTokenOnSingleUnauthorizedThenSucceeds" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="408d4b5f-4fe8-49e2-3d9c-e480a9c216af">
+      <Execution id="8301e659-4c9d-4193-992f-daa96e157303" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsQuoteServiceRetryTests" name="RefreshesTokenOnSingleUnauthorizedThenSucceeds" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Hosting.ShippingBatchWorkerTests.EmitsFileFailureAndZeroUpsCallsForOversizedInput" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="4f2b94b6-809e-288d-e3a0-8f117bd21508">
+      <Execution id="fc59289c-c353-4e58-8755-debb0004e65b" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Hosting.ShippingBatchWorkerTests" name="EmitsFileFailureAndZeroUpsCallsForOversizedInput" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Csv.CsvOrderParserTests.ReturnsFileFailureForMalformedHeaders" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="0904dcb7-d6fb-de64-2ba1-d749377c4ec2">
+      <Execution id="c2b40116-c061-4e83-b2c3-ea97fce5ffb8" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Csv.CsvOrderParserTests" name="ReturnsFileFailureForMalformedHeaders" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateCacheTests.ReturnsMissForSameRequestOnNewUtcDay" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="d6d87cf6-c0b1-6b06-e3b2-5645dd8d9129">
+      <Execution id="19dadfe1-ee53-467b-9430-a61e94e85df1" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateCacheTests" name="ReturnsMissForSameRequestOnNewUtcDay" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateCacheTests.ReturnsHitForSameRequestOnSameUtcDay" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="b6f3c4ef-bab6-d02b-5153-01846c224f20">
+      <Execution id="ef9f2449-ea71-4f40-aca7-e5482806bbfd" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateCacheTests" name="ReturnsHitForSameRequestOnSameUtcDay" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Csv.CsvOrderParserTests.AssignsDistinctSourceRowOrdinalsToDuplicateRows" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="f991a28a-721a-b16f-aa66-e4b62eba7de3">
+      <Execution id="898b994b-cd91-4bd3-8599-17c3ce1e2068" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Csv.CsvOrderParserTests" name="AssignsDistinctSourceRowOrdinalsToDuplicateRows" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Selection.IncomingFileSelectorTests.BreaksTiesByItemId" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="9eb62bca-11be-3bc9-2c1f-f630dfb2bd07">
+      <Execution id="37ab48c8-630e-43c4-aed4-d4dfe78e193f" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Selection.IncomingFileSelectorTests" name="BreaksTiesByItemId" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsQuoteServiceRetryTests.DoesNotRetryNonRetryable4xx" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="0ca6680b-7282-13b4-ab95-f7a580aabf2f">
+      <Execution id="5364499f-5401-45a2-9593-54bb81a5f418" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsQuoteServiceRetryTests" name="DoesNotRetryNonRetryable4xx" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateCacheTests.ReturnsMissForDifferentRequestAttributes" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="a6f3321a-f657-6419-dfb9-a9759ef4fba6">
+      <Execution id="7fb0a8ba-337c-48fc-8cc2-ab58483be033" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateCacheTests" name="ReturnsMissForDifferentRequestAttributes" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsQuoteServiceRetryTests.ReturnsBoundedFailureAfterRetryBudgetExhausted" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="f5e70a7b-0114-0478-3e3f-ea7771015abc">
+      <Execution id="8b8a8f34-da0d-4ec8-9908-8bc6997551a5" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsQuoteServiceRetryTests" name="ReturnsBoundedFailureAfterRetryBudgetExhausted" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Selection.IncomingFileSelectorTests.SelectsOldestCsvAcrossMultiplePages" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="e1ec55b0-2063-d2e2-37c4-307730272938">
+      <Execution id="a71470c1-41cc-436a-89b4-aef51630ba15" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Selection.IncomingFileSelectorTests" name="SelectsOldestCsvAcrossMultiplePages" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateProcessorTests.ReturnsFailureAndMakesZeroUpsCallsForMalformedRow" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="050c39eb-d0f8-acd9-11b2-af4302fc6742">
+      <Execution id="3b3cacaa-a426-4fa0-8ff4-3a7b86b4288d" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Shipping.Ups.UpsEstimateProcessorTests" name="ReturnsFailureAndMakesZeroUpsCallsForMalformedRow" />
+    </UnitTest>
+    <UnitTest name="MyAspireApp.ApiService.Tests.Hosting.ShippingBatchWorkerTests.DoesNotCreateSecondAdmissionOnRestartInSameUtcDay" storage="c:\projects\dstnrepo1\dstnrepo1\myaspireapp.apiservice.tests\bin\debug\net10.0\myaspireapp.apiservice.tests.dll" id="9701699a-9882-417c-638a-1c7c5102087d">
+      <Execution id="1f2651e2-5893-47d9-bf94-de6b22496525" />
+      <TestMethod codeBase="c:\Projects\DstnRepo1\DstnRepo1\MyAspireApp.ApiService.Tests\bin\Debug\net10.0\MyAspireApp.ApiService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MyAspireApp.ApiService.Tests.Hosting.ShippingBatchWorkerTests" name="DoesNotCreateSecondAdmissionOnRestartInSameUtcDay" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="4f2b94b6-809e-288d-e3a0-8f117bd21508" executionId="fc59289c-c353-4e58-8755-debb0004e65b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ca6680b-7282-13b4-ab95-f7a580aabf2f" executionId="5364499f-5401-45a2-9593-54bb81a5f418" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f991a28a-721a-b16f-aa66-e4b62eba7de3" executionId="898b994b-cd91-4bd3-8599-17c3ce1e2068" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c1b052b7-2470-a8af-5cd9-a28ee6aa829e" executionId="16ea8ddf-620c-419f-b30e-084ae3b3340e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b82b0efe-4277-45b3-3373-5545a084c508" executionId="ba7c48f0-5d82-4029-ab39-584cd71c7669" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d6d87cf6-c0b1-6b06-e3b2-5645dd8d9129" executionId="19dadfe1-ee53-467b-9430-a61e94e85df1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5eeff3bc-5802-70b0-bc77-b0e6f1a49fc3" executionId="89bdddbc-9c67-45db-b514-eb33cac4a759" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="050c39eb-d0f8-acd9-11b2-af4302fc6742" executionId="3b3cacaa-a426-4fa0-8ff4-3a7b86b4288d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9eb62bca-11be-3bc9-2c1f-f630dfb2bd07" executionId="37ab48c8-630e-43c4-aed4-d4dfe78e193f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a6f3321a-f657-6419-dfb9-a9759ef4fba6" executionId="7fb0a8ba-337c-48fc-8cc2-ab58483be033" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e1ec55b0-2063-d2e2-37c4-307730272938" executionId="a71470c1-41cc-436a-89b4-aef51630ba15" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0904dcb7-d6fb-de64-2ba1-d749377c4ec2" executionId="c2b40116-c061-4e83-b2c3-ea97fce5ffb8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="408d4b5f-4fe8-49e2-3d9c-e480a9c216af" executionId="8301e659-4c9d-4193-992f-daa96e157303" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b6f3c4ef-bab6-d02b-5153-01846c224f20" executionId="ef9f2449-ea71-4f40-aca7-e5482806bbfd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f5e70a7b-0114-0478-3e3f-ea7771015abc" executionId="8b8a8f34-da0d-4ec8-9908-8bc6997551a5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9701699a-9882-417c-638a-1c7c5102087d" executionId="1f2651e2-5893-47d9-bf94-de6b22496525" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="16" executed="16" passed="16" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.08]   Discovering: MyAspireApp.ApiService.Tests&#xD;
+[xUnit.net 00:00:00.13]   Discovered:  MyAspireApp.ApiService.Tests&#xD;
+[xUnit.net 00:00:00.14]   Starting:    MyAspireApp.ApiService.Tests&#xD;
+[xUnit.net 00:00:00.34]   Finished:    MyAspireApp.ApiService.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
