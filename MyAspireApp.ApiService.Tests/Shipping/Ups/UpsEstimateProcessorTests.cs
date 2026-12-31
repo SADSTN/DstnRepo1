@@ -27,10 +27,11 @@ public sealed class UpsEstimateProcessorTests
         results[0].RunId.Should().Be(runId);
         results[0].SourceRowOrdinal.Should().Be(7);
         results[0].IsSuccess.Should().BeTrue();
+        Assert.NotNull(results[0].Success);
         results[0].Success!.Amount.Should().Be(12.34m);
-        results[0].Success.CurrencyCode.Should().Be("USD");
-        results[0].Success.DeliveryDate.Should().Be(new DateOnly(2027, 1, 2));
-        results[0].Success.FromCache.Should().BeFalse();
+        results[0].Success!.CurrencyCode.Should().Be("USD");
+        results[0].Success!.DeliveryDate.Should().Be(new DateOnly(2027, 1, 2));
+        results[0].Success!.FromCache.Should().BeFalse();
     }
 
     [Fact]
