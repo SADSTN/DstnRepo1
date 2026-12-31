@@ -1,6 +1,7 @@
 using System.Net;
 using FluentAssertions;
 using Microsoft.Extensions.Options;
+using FrameworkOptions = Microsoft.Extensions.Options.Options;
 using Moq;
 using MyAspireApp.ApiService.Shipping.Configuration;
 using MyAspireApp.ApiService.Shipping.Contracts;
@@ -127,7 +128,7 @@ public sealed class UpsQuoteServiceRetryTests
 
     private static UpsQuoteService CreateService(IUpsTokenProvider tokenProvider, IUpsRatingClient ratingClient, IUpsTransitClient transitClient, int maxAttempts)
     {
-        var options = Options.Create(new ShippingOptions
+        var options = FrameworkOptions.Create(new ShippingOptions
         {
             Retry = new ShippingRetryOptions
             {

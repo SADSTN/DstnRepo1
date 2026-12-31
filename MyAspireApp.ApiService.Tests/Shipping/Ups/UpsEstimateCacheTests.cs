@@ -1,6 +1,7 @@
 using FluentAssertions;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
+using FrameworkOptions = Microsoft.Extensions.Options.Options;
 using MyAspireApp.ApiService.Shipping.Configuration;
 using MyAspireApp.ApiService.Shipping.Contracts;
 using MyAspireApp.ApiService.Shipping.Ups;
@@ -50,7 +51,7 @@ public sealed class UpsEstimateCacheTests
 
     private static UpsEstimateCache CreateCache(FakeClock clock)
     {
-        var options = Options.Create(new ShippingOptions
+        var options = FrameworkOptions.Create(new ShippingOptions
         {
             Cache = new ShippingCacheOptions { Ttl = TimeSpan.FromHours(24) },
             UPS = new ShippingUpsOptions()

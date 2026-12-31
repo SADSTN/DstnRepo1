@@ -2,6 +2,7 @@ using System.Text;
 using FluentAssertions;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
+using FrameworkOptions = Microsoft.Extensions.Options.Options;
 using MyAspireApp.ApiService.Shipping.Configuration;
 using MyAspireApp.ApiService.Shipping.Control;
 using MyAspireApp.ApiService.Shipping.Csv;
@@ -96,7 +97,7 @@ public sealed class ShippingBatchWorkerTests
         RecordingUpsRequestGate upsGate,
         long maxInputBytes = 1024)
     {
-        var options = Options.Create(new ShippingOptions
+        var options = FrameworkOptions.Create(new ShippingOptions
         {
             Graph = new ShippingGraphOptions
             {

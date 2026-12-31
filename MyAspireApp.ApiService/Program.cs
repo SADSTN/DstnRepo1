@@ -1,6 +1,7 @@
 using Azure.Identity;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration.AzureAppConfiguration;
+using MyAspireApp.ApiService.Options;
 using MyAspireApp.ApiService.Shipping.Configuration;
 using MyAspireApp.ApiService.Shipping.Contracts;
 using MyAspireApp.ApiService.Shipping.Control;
@@ -13,15 +14,36 @@ using MyAspireApp.ApiService.Shipping.Ups.Http;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Configuration.AddAzureAppConfiguration(options =>
+var credential = new DefaultAzureCredential();
+
+var appConfigurationEndpoint = builder.Configuration["Endpoints:AppConfiguration"];
+var appConfigurationConnectionString = builder.Configuration["ConnectionStrings:appconfig"];
+
+if (Uri.TryCreate(appConfigurationEndpoint, UriKind.Absolute, out var appConfigurationEndpointUri))
 {
-    var endpoint = builder.Configuration["ConnectionStrings:appconfig"];
-    if (!string.IsNullOrWhiteSpace(endpoint))
+    builder.Configuration.AddAzureAppConfiguration(options =>
     {
-        options.Connect(new Uri(endpoint), new DefaultAzureCredential())
-            .ConfigureRefresh(refresh => refresh.Register("Shipping:Config:Sentinel", refreshAll: true));
-    }
-});
+        options.Connect(appConfigurationEndpointUri, credential)
+            .ConfigureKeyVault(kv => kv.SetCredential(credential));
+    });
+}
+else if (!string.IsNullOrWhiteSpace(appConfigurationConnectionString))
+{
+    builder.Configuration.AddAzureAppConfiguration(options =>
+    {
+        options.Connect(appConfigurationConnectionString)
+            .ConfigureKeyVault(kv => kv.SetCredential(credential));
+    });
+}
+
+try
+{
+    builder.Configuration.AddAzureKeyVaultSecrets(connectionName: "keyvault");
+}
+catch (InvalidOperationException)
+{
+    // Allow local startup when Aspire has not injected the Key Vault connection.
+}
 
 // Add service defaults & Aspire client integrations.
 builder.AddServiceDefaults();
@@ -33,9 +55,21 @@ builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 builder.Services.AddAzureAppConfiguration();
 
-builder.Services.AddOptions<ShippingOptions>()
-    .Bind(builder.Configuration.GetSection(ShippingOptions.SectionName))
-    .ValidateOnStart();
+builder.Services.AddOptions<UpsOptions>()
+    .Bind(builder.Configuration.GetSection(UpsOptions.SectionName));
+
+var shippingOptionsBuilder = builder.Services
+    .AddOptions<ShippingOptions>()
+    .Bind(builder.Configuration.GetSection(ShippingOptions.SectionName));
+
+var isLocalLikeEnvironment =
+    builder.Environment.IsDevelopment() ||
+    string.Equals(builder.Environment.EnvironmentName, "Local", StringComparison.OrdinalIgnoreCase);
+
+if (!isLocalLikeEnvironment)
+{
+    shippingOptionsBuilder.ValidateOnStart();
+}
 
 builder.Services.AddSingleton<ISystemClock, SystemClock>();
 builder.Services.AddSingleton<IRunControlStore, SharePointRunControlStore>();
@@ -109,6 +143,14 @@ app.MapGet("/weatherforecast", () =>
     return forecast;
 })
 .WithName("GetWeatherForecast");
+
+app.MapGet("/config-check", (IConfiguration configuration) => Results.Ok(new
+{
+    HasSharePointSiteUrl = !string.IsNullOrWhiteSpace(configuration["SharePoint:SiteUrl"]),
+    HasUpsClientId = !string.IsNullOrWhiteSpace(configuration[$"{UpsOptions.SectionName}:ClientId"]),
+    HasUpsBaseUrl = !string.IsNullOrWhiteSpace(configuration[$"{UpsOptions.SectionName}:BaseUrl"]),
+    HasUpsSecret = !string.IsNullOrWhiteSpace(configuration[$"{UpsOptions.SectionName}:ClientSecret"])
+}));
 
 app.MapDefaultEndpoints();
 
