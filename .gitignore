@@ -1,0 +1,6 @@
+[Bb]in/
+[Oo]bj/
+.vscode/
+*.log
+shipping-files.txt
+shipping-test-files.txt
