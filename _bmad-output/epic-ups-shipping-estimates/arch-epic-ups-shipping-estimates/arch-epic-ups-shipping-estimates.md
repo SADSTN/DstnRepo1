@@ -4,7 +4,7 @@ template: arch-epic
 version: 1.3.0
 status: final
 created: "2026-12-28"
-updated: "2026-12-29"
+updated: "2026-12-31"
 view: offer
 mode: freeform
 sources:
@@ -63,9 +63,11 @@ The epic owns `INV-1` order traceability, `INV-2` secret handling, and `INV-3` n
 ## Codebase grounding
 
 - [`Program.cs`](../../../MyAspireApp.ApiService/Program.cs) is a minimal ASP.NET Core API. It registers `AddServiceDefaults`, problem details, OpenAPI, a sample weather route, and default health endpoints. It has no application clients, hosted processor, or persistence.
+- [`Program.cs`](../../../MyAspireApp.ApiService/Program.cs) now also defensively composes Azure App Configuration and Key Vault during startup, binds `UpsOptions`, guards local/development startup validation, and exposes `GET /config-check` with boolean-only configuration presence flags.
 - [`AppHost.cs`](../../../MyAspireApp.AppHost/AppHost.cs) registers only `MyAspireApp.ApiService` and its `/health` check. The architecture adds no project to AppHost.
+- [`AppHost.cs`](../../../MyAspireApp.AppHost/AppHost.cs) currently provisions `keyvault` and `appconfig`, passes both references to `apiservice`, and waits on both resources before startup.
 - [`Extensions.cs`](../../../MyAspireApp.ServiceDefaults/Extensions.cs) configures OpenTelemetry, service discovery, health checks, and global `HttpClient` defaults. It currently adds `AddStandardResilienceHandler()` to every client.
-- The API targets `net10.0`. Existing pinned packages include `Microsoft.AspNetCore.OpenApi` `10.0.15`, `Aspire.Hosting.AppHost` and `Aspire.Hosting.Dotnet` `17.0.2`, `Microsoft.Extensions.Http.Resilience` and `Microsoft.Extensions.ServiceDiscovery` `10.10.0`, and OpenTelemetry packages `1.18.0`.
+- The API targets `net10.0`. Existing pinned packages include `Microsoft.AspNetCore.OpenApi` `10.0.15`, `Aspire.Hosting.AppHost` and `Aspire.Hosting.Dotnet` `17.0.2`, `Microsoft.Extensions.Http.Resilience` and `Microsoft.Extensions.ServiceDiscovery` `10.10.0`, OpenTelemetry packages `1.18.0`, `Microsoft.Extensions.Configuration.AzureAppConfiguration` `8.6.1`, and `Azure.Data.AppConfiguration` `1.11.0`.
 - The solution has no database, cache service, Graph client, UPS client, or Azure App Configuration/Key Vault provider registration. The codebase does not establish a CSV parsing convention.
 
 ## Story seam contracts
@@ -100,7 +102,7 @@ Use these logical Key Vault reference names and inert values during refinement. 
 - **Target:** Azure-hosted ApiService uses a system-assigned managed identity (or a user-assigned managed identity if the deployment needs stable identity across slots) to obtain tokens for Azure App Configuration, Key Vault, and Microsoft Graph. No client secret is needed for managed identity authentication to those services.
 - **Graph scope:** Prefer `Lists.SelectedOperations.Selected` with a `write` grant on the document library if all required drive and control operations pass a tenant smoke test. Otherwise use `Sites.Selected` with a `write` grant on a dedicated integration site; this is site-scoped, not library-scoped. The administrator assigns the Graph application role and resource grant separately. If managed identity is not viable, a separately approved Entra application identity must meet the same resource boundary; keep any credential in Key Vault.
 - **Permission verification gate:** The current Graph download permission table lists application `Files.Read.All` as least privileged, and the upload/move tables list application `Files.ReadWrite.All`. Those broad scopes conflict with the product's least-privilege intent. Verify that the exact list/read/upload/move operations work with the selected-site model and the managed identity. Do not silently grant `Files.Read.All`, `Files.ReadWrite.All`, or tenant-wide `Sites.ReadWrite.All`; any broader grant requires an explicit security approval before Dev.
-- **Provisioning boundary:** The workload identity does not grant itself permissions. An administrator provisions the identity, App Configuration Data Reader access, Key Vault secret/config access, Graph application consent, and the selected-site role. Store site/drive/folder identifiers in Key Vault as the PRD directs; do not store credentials in source or this document.
+- **Provisioning boundary:** The workload identity does not grant itself permissions. An administrator provisions the identity, `App Configuration Data Reader` runtime access, `Key Vault Secrets User` runtime access, Graph application consent, and the selected-site role. Portal/resource administrators use `App Configuration Data Owner` and `Key Vault Secrets Officer` only for control-plane management. Store site/drive/folder identifiers and credentials in approved external stores, not in source or this document.
 
 ### Internal normalized contracts
 
@@ -242,7 +244,7 @@ Register factory-managed typed clients for Graph, UPS OAuth, Rating, and Time in
 
 Use a bounded, per-process `IMemoryCache` with absolute expiry no later than 24 hours after a complete successful estimate. Include every quote-affecting input in the versioned canonical key, including rate mode and residential/customs inputs where applicable. Exclude `SalesId` and `CustAccount` unless they affect the provider request. A hit reuses the estimate, not the row; failures are never cached. A cold cache after restart is acceptable for MVP; no cross-restart persistence is required.
 
-Use an approved development identity locally and managed identity in Azure. AppHost passes only environment/bootstrap selectors, not secret values. Grant App Configuration Data Reader and Key Vault Secrets User at approved scopes. At each poll boundary, resolve a validated configuration snapshot for the batch. Block admissions when required configuration is missing, invalid, or older than the approved freshness window; a failed refresh does not establish freshness. Verify the deployed readiness probe separately: `/health` is currently mapped only in Development. Redact credentials, provider bodies, PII, and preauthenticated URLs from logs and traces.
+Use an approved development identity locally and managed identity in Azure. AppHost passes only environment/bootstrap selectors, not secret values. Grant `App Configuration Data Reader` and `Key Vault Secrets User` at approved runtime scopes; reserve `App Configuration Data Owner` and `Key Vault Secrets Officer` for portal management and provisioning workflows. At each poll boundary, resolve a validated configuration snapshot for the batch. Block admissions when required configuration is missing, invalid, or older than the approved freshness window; a failed refresh does not establish freshness. Verify the deployed readiness probe separately: `/health` is currently mapped only in Development. Redact credentials, provider bodies, PII, and preauthenticated URLs from logs and traces.
 
 ## Invariants and decisions
 
@@ -297,6 +299,12 @@ Use an approved development identity locally and managed identity in Azure. AppH
 - **Rule:** Run one active ApiService poller per environment, including rollout and rollback; enforce non-overlap or require a shared lease before enabling overlap.
 - **Why:** The current solution has no distributed lock or shared database; the PRD does not require horizontal scale.
 
+### AD-10 — Secret and metadata separation for UPS bootstrap [ADOPTED]
+- **Binds:** ApiService startup, UPS options binding, diagnostics, and deployment configuration.
+- **Prevents:** Storing UPS credentials in App Configuration or source-controlled settings, and exposing raw values through diagnostics.
+- **Rule:** Key Vault stores credentials only, including `Ups--ClientSecret` which binds as `Ups:ClientSecret`. App Configuration stores non-secret metadata such as `Ups:ClientId`, `Ups:BaseUrl`, optional `Ups:TokenUrl`, and `SharePoint:SiteUrl`. `GET /config-check` may return only presence booleans.
+- **Why:** Recent implementation split the `Ups` configuration model across approved stores while keeping runtime binding in a single options object.
+
 ## Stack
 
 | Component | Current verified version/state |
@@ -305,7 +313,7 @@ Use an approved development identity locally and managed identity in Azure. AppH
 | AppHost | `Aspire.Hosting.AppHost` `17.0.2`; `Aspire.Hosting.Dotnet` `17.0.2` |
 | ServiceDefaults resilience/discovery | `Microsoft.Extensions.Http.Resilience` and `Microsoft.Extensions.ServiceDiscovery` `10.10.0` |
 | OpenTelemetry packages | `1.18.0` |
-| New Azure/Graph packages | Not installed or pinned. Dev must select .NET 10-compatible stable versions for Azure App Configuration, Azure Identity/Key Vault, and Graph/CSV clients before implementation. |
+| New Azure/Graph packages | Azure App Configuration packages are now pinned in `MyAspireApp.ApiService`: `Microsoft.Extensions.Configuration.AzureAppConfiguration` `8.6.1` and `Azure.Data.AppConfiguration` `1.11.0`. Additional Graph-specific package strategy remains implementation-specific. |
 
 ## Spine impact and deferred
 
@@ -327,3 +335,12 @@ All four gates are **open**. Reference their IDs in the affected stories and ref
 | **GATE-2 — SharePoint tenant and permissions** · SharePoint admin + architect | The five folder IDs and control-location placeholders, Graph request contracts, and a least-privilege managed identity design. | Populate approved site/drive/folder and control-location settings. With the exact runtime identity, prove paged list, read, conditional same-drive moves, create-only publication, and admission/manifest operations; verify denial outside the approved scope and test conflicts, retention, and checkout restrictions. |
 | **GATE-3 — UPS sandbox contract** · UPS account owner + architect | Typed OAuth, Rating, and Time in Transit contracts plus sanitized fixtures for US/Canada inputs and provider outcomes. | Confirm account-approved API versions, service and rate mappings, quota windows, and throttling headers (names, meanings, and units) from sandbox evidence. Confirm same-day and invalid/ambiguous response behavior before finalizing live mappings and throttling. |
 | **GATE-4 — Deployment and poller protection** · Operations | Managed identity, Key Vault references, and single-active-poller protection as design requirements. | Provision and verify identity, store and network access, rotation, configuration freshness, and readiness. Prove one active poller during startup, rollout, and rollback, or validate a shared lease before permitting overlap. |
+
+## Implementation notes recorded on 2026-12-31
+
+- `MyAspireApp.ApiService` explicitly pins `Microsoft.Extensions.Configuration.AzureAppConfiguration` `8.6.1` and `Azure.Data.AppConfiguration` `1.11.0` to resolve the recent `NU1605` downgrade conflict.
+- `MyAspireApp.ApiService/Options/UpsOptions.cs` is now the technical contract for the `Ups` section with `ClientId`, `ClientSecret`, `BaseUrl`, and optional `TokenUrl`.
+- `Program.cs` guards `AddAzureKeyVaultSecrets(connectionName: "keyvault")` against missing local Aspire injection and guards App Configuration loading on `Endpoints:AppConfiguration` or `ConnectionStrings:appconfig`.
+- `Program.cs` currently guards `ShippingOptions.ValidateOnStart()` in Development and Local-like environments; keep this behavior under review during deployment validation.
+- `AppHost.cs` currently references both `keyVault` and `appConfig`; preserve that wiring during infrastructure refactors.
+- Before deployment validation, recreate `Ups--ClientSecret` in Key Vault if necessary and run `aspire deploy --environment Development`.
